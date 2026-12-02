@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeShorts Studio</title>
+<meta name="description" content="Ready-to-post short videos for home-service businesses, every month. Captioned, branded, made and approved by message. No calls.">
+<meta property="og:title" content="TradeShorts Studio">
+<meta property="og:description" content="Ready-to-post short videos for your home-service business, every month. Everything by message, no calls.">
+<meta property="og:image" content="https://munk11op.github.io/tradeshorts-studio/svc-filter-myth.jpg">
+<meta property="og:url" content="https://munk11op.github.io/tradeshorts-studio/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plain-spoken, like a good contractor's written quote: short lines, no hype, no promises of results.
+   IDEA: a work order: tear-off job tickets, ruled lines, a stamped total, a checklist the client fills in.
+   PICTURE: three phones playing the real sample videos, standing on the navy field of the trade look.
+   COLOUR and TYPE: navy #0d1a2b field, white paper, safety orange #ff8a1f fills only; Archivo Black + Archivo.
+   LAYOUT: hero = title over a row of phones; how it works as a work order; plan tickets; FAQ; terms; footer. */
+:root{color-scheme:light dark;--navy:#0d1a2b;--orange:#ff8a1f;--yellow:#ffc21a;
+--bg:light-dark(#eef1f5,#09131f);--paper:light-dark(#ffffff,#122133);--ink:light-dark(#0d1a2b,#eef2f7);
+--muted:light-dark(#4a5a6e,#a9b6c6);--rule:light-dark(#d3dae3,#253850)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Archivo Black",Archivo,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5.2vw,52px)}h2{font-size:26px}h3{font-size:17px;font-family:Archivo,sans-serif;font-weight:700}
+p{margin:0 0 12px}small,.sm{font-size:14px}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+button{font:600 16px Archivo,sans-serif;min-height:44px;border-radius:10px;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;padding-bottom:0}
+.nav{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:clamp(24px,4vw,48px)}
+.brand{display:flex;gap:10px;align-items:center;font:400 20px "Archivo Black",sans-serif;text-decoration:none}
+.nav a.pill{background:var(--orange);color:var(--navy);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:999px}
+.lead{max-width:760px;margin:0 auto;text-align:center}
+.lead p{color:#c9d3df;max-width:620px;margin:16px auto 0}
+.nocall{display:inline-block;margin-top:18px;background:#fff;color:var(--navy);font-weight:700;padding:6px 14px;border-radius:6px;transform:rotate(-1.5deg)}
+.phones{display:flex;justify-content:center;align-items:flex-end;gap:clamp(14px,3vw,40px);margin-top:clamp(28px,4vw,44px);padding:0 4px 0;overflow-x:auto;scroll-snap-type:x mandatory}
+.ph{flex:none;width:clamp(200px,22vw,250px);scroll-snap-align:center;text-align:center}
+.ph:nth-child(2){transform:translateY(-18px)}
+.scr{position:relative;aspect-ratio:9/16;border:8px solid #04090f;border-radius:30px;overflow:hidden;background:#04090f;box-shadow:0 30px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08)}
+.scr video{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{margin:12px 0 4px;background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);padding:0 16px}
+.ph button[aria-pressed=true]{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.ph .sm{display:block;color:#a9b6c6;padding-bottom:28px}
+.samplenote{text-align:center;color:#a9b6c6;margin:0;padding:6px 0 28px}
+
+/* work order */
+.order{background:var(--paper);border:1px solid var(--rule);border-radius:14px;overflow:hidden}
+.order header{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:baseline;padding:20px 24px;border-bottom:2px dashed var(--rule)}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps li{padding:22px 24px;border-right:1px solid var(--rule);display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-content:start}
+.steps li:last-child{border-right:0}
+.num{grid-row:span 2;font:400 52px/1 "Archivo Black",sans-serif;color:var(--orange)}
+.steps p{color:var(--muted);margin:0}
+.checks{columns:2 260px;margin:0;padding:18px 24px 22px;border-top:1px solid var(--rule);list-style:none}
+.checks li{break-inside:avoid;padding:5px 0 5px 30px;position:relative}
+.checks li::before{content:"";position:absolute;left:0;top:9px;width:16px;height:16px;border:2px solid var(--muted);border-radius:3px}
+.after{padding:16px 24px;background:light-dark(#fff6ec,#1b2a3d);margin:0}
+
+/* plans */
+.plans{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:22px}
+.tk{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:22px 20px 18px;display:flex;flex-direction:column}
+.tk::after{content:"";position:absolute;left:14px;right:14px;bottom:86px;border-top:2px dashed var(--rule)}
+.tk .price{font:400 clamp(34px,4vw,52px)/1 "Archivo Black",sans-serif;margin:14px 0 4px;white-space:nowrap}
+.tk .price small{font:600 14px Archivo,sans-serif;color:var(--muted)}
+.tk p{color:var(--muted);margin:0}
+.tk .per{margin:8px 0 auto;padding-bottom:40px}
+.tk button{width:100%;background:var(--navy);color:#fff;border:0;margin-top:18px}
+:root[data-theme=dark] .tk button{background:#eef2f7;color:var(--navy)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tk button{background:#eef2f7;color:var(--navy)}}
+.tk.try{background:var(--orange);border-color:var(--orange);color:var(--navy)}
+.tk.try p,.tk.try .price small{color:#3a2404}
+.tk.try::after{border-color:rgba(13,26,43,.3)}
+.tk.try button{background:var(--navy);color:#fff}
+.stamp{position:absolute;top:14px;right:14px;border:3px solid var(--navy);border-radius:6px;padding:0 8px;font:400 14px "Archivo Black",sans-serif;transform:rotate(6deg)}
+.copied{min-height:22px;font-size:14px;margin:8px 0 0;color:var(--muted)}
+.terms-line{margin-top:16px;color:var(--muted)}
+
+/* every video */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.ticks{list-style:none;margin:16px 0 0;padding:0}
+.ticks li{padding:10px 0 10px 34px;border-bottom:1px solid var(--rule);position:relative}
+.ticks li::before{content:"";position:absolute;left:4px;top:15px;width:14px;height:8px;border-left:3px solid var(--orange);border-bottom:3px solid var(--orange);transform:rotate(-45deg)}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;padding:14px 30px 14px 0;font-weight:700;list-style:none;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:4px;top:10px;font:400 22px "Archivo Black",sans-serif;color:var(--muted)}
+details[open] summary::after{content:"\2212"}
+details p{color:var(--muted);padding-bottom:6px}
+
+/* terms */
+.terms{background:var(--navy);color:#fff}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:20px 0 0;border-top:1px solid #253850}
+dl div{padding:16px 18px 16px 0;border-bottom:1px solid #253850}
+dt{font-weight:700;color:var(--yellow)}dd{margin:4px 0 0;color:#c9d3df}
+.foot{background:#060e18;color:#a9b6c6;font-size:14px}
+.foot p{margin:4px 0}
+
+@media(max-width:900px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.steps{grid-template-columns:minmax(0,1fr)}.steps li{border-right:0;border-bottom:1px solid var(--rule)}.two{grid-template-columns:minmax(0,1fr)}
+.phones{justify-content:flex-start;padding:0 12vw}.ph{width:66vw;max-width:260px}.ph:nth-child(2){transform:none}}
+@media(max-width:520px){.plans{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:minmax(0,1fr)}.lead{text-align:left}.lead p{margin-left:0}}
+@media(prefers-reduced-motion:reduce){.nocall{transform:none}}
+</style>
+</head>
+<body>
+
+<section class="band hero">
+  <div class="wrap">
+    <nav class="nav">
+      <a class="brand" href="#top" id="top">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="M4 16 17 5l13 11v14H4z" fill="#ff8a1f"/><path d="M14 13v11l9-5.5z" fill="#0d1a2b"/></svg>
+        TradeShorts Studio
+      </a>
+      <a class="pill" href="#plans">See plans</a>
+    </nav>
+    <div class="lead">
+      <h1>Ready-to-post short videos for your home-service business, every month</h1>
+      <p>Captioned vertical videos with your logo and your call to action, for TikTok, Reels, Shorts and Facebook. Seasonal tips your customers search for, plus your own services.</p>
+      <span class="nocall">Everything by message. No calls, no meetings.</span>
+    </div>
+    <div class="phones" id="phones">
+      <figure class="ph" style="margin:0">
+        <div class="scr"><video src="svc-water-heater.mp4" poster="svc-water-heater.jpg" muted loop playsinline preload="metadata" aria-label="Sample video: three signs your water heater is about to quit"></video></div>
+        <button type="button" aria-pressed="false">Play with sound</button>
+        <span class="sm">Water heater warning signs</span>
+      </figure>
+      <figure class="ph" style="margin:0">
+        <div class="scr"><video src="svc-filter-myth.mp4" poster="svc-filter-myth.jpg" muted loop playsinline preload="metadata" aria-label="Sample video: fact or fake, change your furnace filter once a year"></video></div>
+        <button type="button" aria-pressed="false">Play with sound</button>
+        <span class="sm">Furnace filter: fact or fake?</span>
+      </figure>
+      <figure class="ph" style="margin:0">
+        <div class="scr"><video src="svc-frozen-pipes.mp4" poster="svc-frozen-pipes.jpg" muted loop playsinline preload="metadata" aria-label="Sample video: what to do when pipes might freeze tonight"></video></div>
+        <button type="button" aria-pressed="false">Play with sound</button>
+        <span class="sm">Freezing tonight? Three steps</span>
+      </figure>
+    </div>
+    <p class="samplenote sm">Sample videos made by TradeShorts Studio. Facts from Rheem, Angi, ENERGY STAR and the American Red Cross; yours would carry your brand.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="wrap">
+    <div class="order">
+      <header><h2>How it works</h2><span class="sm" style="color:var(--muted)">From first message to first videos in about 3 days</span></header>
+      <ol class="steps">
+        <li><span class="num">1</span><h3>Pick a plan</h3><p>Reply to our message with the plan name and we send your checkout link. Pay online; month to month.</p></li>
+        <li><span class="num">2</span><h3>Answer 9 quick questions</h3><p>In the same message thread. No forms, no new accounts, no calls.</p></li>
+        <li><span class="num">3</span><h3>Approve your first videos</h3><p>Within 3 days. Reply "yes", or tell us what to change. Then a new batch every week.</p></li>
+      </ol>
+      <ul class="checks">
+        <li>Business name, and the name to show on videos</li>
+        <li>Services to feature (heating, cooling, plumbing, water heaters, drains, other)</li>
+        <li>Service area: towns or ZIP codes</li>
+        <li>Call to action: phone number or booking link</li>
+        <li>Logo file and brand colours</li>
+        <li>Seasonal offers you're running, with exact wording and dates</li>
+        <li>Topics or claims to avoid</li>
+        <li>Who approves the videos, and where</li>
+        <li>Which platforms you post on</li>
+      </ul>
+      <p class="after sm">You get MP4 files plus a ready post caption for each video. You post them yourself or with your own scheduler. We never ask for your account logins.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plans" style="padding-top:0">
+  <div class="wrap">
+    <h2>Plans</h2>
+    <p style="color:var(--muted);margin-top:8px">Month to month. Cancel anytime by message before your renewal date.</p>
+    <div class="plans">
+      <article class="tk try">
+        <span class="stamp">Try it</span>
+        <h3>First month</h3>
+        <div class="price">$197</div>
+        <p>Starter for one month: 8 videos</p>
+        <p class="per sm">Not happy with your first batch? Reply within 7 days for a full refund.</p>
+        <button type="button" data-reply="Trial month please">Copy reply: Trial month</button>
+      </article>
+      <article class="tk">
+        <h3>Starter</h3>
+        <div class="price">$397<small> /month</small></div>
+        <p>8 videos a month</p>
+        <p class="per sm">About $50 a video</p>
+        <button type="button" data-reply="Starter please">Copy reply: Starter</button>
+      </article>
+      <article class="tk">
+        <h3>Growth</h3>
+        <div class="price">$697<small> /month</small></div>
+        <p>16 videos a month</p>
+        <p class="per sm">About $44 a video</p>
+        <button type="button" data-reply="Growth please">Copy reply: Growth</button>
+      </article>
+      <article class="tk">
+        <h3>Pro</h3>
+        <div class="price">$1,197<small> /month</small></div>
+        <p>30 videos a month</p>
+        <p class="per sm">About $40 a video</p>
+        <button type="button" data-reply="Pro please">Copy reply: Pro</button>
+      </article>
+    </div>
+    <p class="copied" id="copied" role="status" aria-live="polite"></p>
+    <p class="terms-line sm">To start, paste the copied line (or just type the plan name) as a reply to our message. Your checkout link and the full terms come back in the same thread.</p>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap two">
+    <div>
+      <h2>In every video</h2>
+      <ul class="ticks">
+        <li>Captions on every line, so it works with the sound off</li>
+        <li>Your logo, your colours and your call to action</li>
+        <li>Vertical 1080×1920, ready for TikTok, Reels, Shorts and Facebook</li>
+        <li>A ready post caption to paste</li>
+        <li>Facts from you or a named source, such as ENERGY STAR</li>
+        <li>One round of changes, or a swap for a different topic</li>
+        <li>Nothing goes out until you say yes</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Questions</h2>
+      <div style="margin-top:8px">
+        <details><summary>Do I have to get on a call?</summary><p>No. Everything, from questions to approvals, happens by message.</p></details>
+        <details><summary>Is this AI?</summary><p>We write and make every video with software, including AI tools, and the voice is a synthetic voice. Every fact comes from you or a named source like ENERGY STAR, and nothing goes out without your yes.</p></details>
+        <details><summary>Who owns the videos?</summary><p>You do. Once paid for, they're yours to use on any of your channels, for as long as you like.</p></details>
+        <details><summary>Can you post them for me?</summary><p>We deliver ready-to-post files and captions; you post them, or use your own scheduler. We don't take account logins.</p></details>
+        <details><summary>Can I change a video?</summary><p>Yes. Reply with the change and we'll redo it once, or swap it for a different topic.</p></details>
+        <details><summary>Can you use my photos or my real jobs?</summary><p>Yes, if you send them and you own them. Customer photos only with that customer's permission.</p></details>
+        <details><summary>Is there a contract?</summary><p>No. Month to month: message us before your renewal date to cancel.</p></details>
+        <details><summary>Will this get me more calls?</summary><p>We don't promise views, calls or jobs, and nobody honest can. We promise the videos, made and delivered as this page describes.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band terms">
+  <div class="wrap">
+    <h2>The terms, in short</h2>
+    <dl>
+      <div><dt>Contract</dt><dd>None. Plans renew monthly until you cancel.</dd></div>
+      <div><dt>Cancel</dt><dd>Anytime, by message, before your next renewal date.</dd></div>
+      <div><dt>Refund</dt><dd>First month: not happy with your first batch, reply within 7 days for a full refund. Months already delivered aren't refunded after that.</dd></div>
+      <div><dt>Ownership</dt><dd>Delivered videos are yours once paid. Our templates, software and music stay ours.</dd></div>
+      <div><dt>Changes</dt><dd>One round per video, or a different topic instead.</dd></div>
+      <div><dt>How they're made</dt><dd>With software, including AI tools, and a synthetic voice. Every video is reviewed before you see it.</dd></div>
+    </dl>
+    <p class="sm" style="color:#a9b6c6;margin-top:16px">The full terms come with your checkout link.</p>
+  </div>
+</section>
+
+<footer class="band foot">
+  <div class="wrap">
+    <p><b style="color:#fff">TradeShorts Studio</b> · short videos for home-service businesses · by message only</p>
+    <p>Not interested? Reply "no thanks" to our message and you won't hear from us again.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const figs = [...document.querySelectorAll('.ph')]
+  const vids = figs.map((f) => f.querySelector('video'))
+  const setSound = (on) => figs.forEach((f, i) => {
+    const v = vids[i], b = f.querySelector('button'), active = i === on
+    v.muted = !active
+    b.setAttribute('aria-pressed', String(active))
+    b.textContent = active ? 'Mute' : 'Play with sound'
+  })
+  let current = -1
+  figs.forEach((f, i) => f.querySelector('button').addEventListener('click', () => {
+    if (current === i) { current = -1; setSound(-1); if (reduce) vids[i].pause(); return }
+    current = i
+    setSound(i)
+    vids[i].currentTime = 0
+    const p = vids[i].play(); if (p) p.catch(() => {})
+  }))
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => {
+      const v = e.target
+      if (e.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}) } else v.pause()
+    }), { threshold: 0.4 })
+    vids.forEach((v) => io.observe(v))
+  }
+  const out = document.getElementById('copied')
+  document.querySelectorAll('[data-reply]').forEach((b) => b.addEventListener('click', async () => {
+    const text = b.dataset.reply
+    try { await navigator.clipboard.writeText(text); out.textContent = 'Copied "' + text + '". Paste it as a reply to our message.' }
+    catch (e) { out.textContent = 'Reply to our message with: ' + text }
+  }))
+}
+</script>
+</body>
+</html>
